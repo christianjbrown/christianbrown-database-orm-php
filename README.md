@@ -19,6 +19,9 @@ services.
   - `SmartThingsSensor` (`smartthings_sensors`) - the latest temperature and humidity each SmartThings
     sensor reported, with when, plus its label and room. One row per sensor, overwritten as new
     readings come in.
+  - `MetOfficeCurrentWeather` (`met_office_current`) - the latest Met Office weather as one JSON
+    payload, with when it was fetched. The weather poller overwrites its one row on every run, and the
+    smart home reader serves the payload as it is.
 - **`src/EntityManagerFactory.php`** — builds a Doctrine `EntityManager` from a DSN string (with a short
   connect timeout so a database outage cannot hang a request).
 - **`src/ClimateMeasurementRecorder.php`** — the shared write: `persist()` + `flush()` a
@@ -32,6 +35,8 @@ services.
   (`SmartThingsSensorFinderInterface`) or lists them all (`SmartThingsSensorListerInterface`).
 - **`src/SmartThingsSensorRecorder.php`** - saves a batch of sensors in one flush. Like the climate
   recorder, it does not catch.
+- **`src/MetOfficeCurrentWeatherRecorder.php`** - overwrites the current-weather row, creating it the
+  first time. It does not catch either.
 
 ## Consuming it
 
