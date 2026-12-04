@@ -24,6 +24,9 @@ mapped superclass that `RefreshToken` extends.
   function reads these to return per-hour / per-day min & max over a time range. Both are thin
   `#[ORM\Entity]` subclasses of the `#[ORM\MappedSuperclass]` `AbstractClimateReading`, differing only
   by table name (and each carrying an `idx_recorded_at` index on `recorded_at`).
+- **`Entity\MetOfficeCurrentWeather`** (`met_office_current`) - one row holding the latest Met Office
+  weather as a JSON payload plus `recorded_at`, overwritten by `MetOfficeCurrentWeatherRecorder` each
+  time the weather poller runs.
 - **`EntityManagerFactory`** — builds a Doctrine `EntityManager` from a DSN string, with native lazy
   objects enabled and a short (`CONNECT_TIMEOUT_SECONDS`) PDO connect timeout so a database outage
   cannot hang a request.
