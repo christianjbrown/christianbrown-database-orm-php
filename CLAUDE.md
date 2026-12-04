@@ -30,6 +30,10 @@ mapped superclass that `RefreshToken` extends.
 - **`ClimateMeasurementRecorder`** — the shared write: `persist()` + `flush()` one
   `ClimateReadingInterface`. It deliberately does **not** catch — callers wrap it in their own
   `try/catch` so a database failure never disturbs the function's HTTP response.
+- **`Entity\SmartThingsSensor`** (`smartthings_sensors`) - the latest reading per SmartThings sensor,
+  keyed by `device_id`, overwritten rather than appended. It stands alone (no mapped superclass).
+  `SmartThingsSensorReader` finds or lists them, `SmartThingsSensorRecorder` saves a batch in one
+  flush and, like the climate recorder, does not catch.
 
 ## Commands
 

@@ -16,6 +16,9 @@ services.
     append-only climate history tables (`recorded_at`, `temperature`, `humidity`), written every time
     a request reaches the origin of each function. A future `historical-climate-data` function reads
     these to return per-hour / per-day min & max over a time range.
+  - `SmartThingsSensor` (`smartthings_sensors`) - the latest temperature and humidity each SmartThings
+    sensor reported, with when, plus its label and room. One row per sensor, overwritten as new
+    readings come in.
 - **`src/EntityManagerFactory.php`** — builds a Doctrine `EntityManager` from a DSN string (with a short
   connect timeout so a database outage cannot hang a request).
 - **`src/ClimateMeasurementRecorder.php`** — the shared write: `persist()` + `flush()` a
@@ -25,6 +28,10 @@ services.
   range. Build it with `ClimateHistoryReaderFactory::create(new DbalClimateQueryRunner($connection))`;
   the reader itself takes a query runner, a table-name validator, a row normaliser and a map of query
   builders keyed by resolution, so a new resolution is a new `ClimateQueryBuilderInterface` class.
+- **`src/SmartThingsSensorReader.php`** - finds one sensor by device id
+  (`SmartThingsSensorFinderInterface`) or lists them all (`SmartThingsSensorListerInterface`).
+- **`src/SmartThingsSensorRecorder.php`** - saves a batch of sensors in one flush. Like the climate
+  recorder, it does not catch.
 
 ## Consuming it
 
